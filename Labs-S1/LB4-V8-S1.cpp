@@ -6,5 +6,5 @@ int LB4V8()
 {
     cout << "\n Лабораторная №4 ещё не реализована \n";
     BackToMenu();
-    return 0;
+    return 1;
 }
