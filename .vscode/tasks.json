@@ -18,11 +18,17 @@
                 "${workspaceFolder}/Labs-S1/LB2-V8-S1.cpp",
                 "${workspaceFolder}/Labs-S1/LB3-V8-S1.cpp",
                 "${workspaceFolder}/Labs-S1/LB4-V8-S1.cpp",
+                "${workspaceFolder}/RK-S1/RK1-S1-V17.cpp",
+                "${workspaceFolder}/RK-S1/RK2-S1-V21.cpp",
                 "-o",
                 "${workspaceFolder}/outDebug"
             ],
-            "options": { "cwd": "${workspaceFolder}" },
-            "problemMatcher": ["$gcc"]
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [
+                "$gcc"
+            ]
         },
         {
             "type": "cppbuild",
@@ -41,11 +47,17 @@
                 "${workspaceFolder}/Labs-S1/LB2-V8-S1.cpp",
                 "${workspaceFolder}/Labs-S1/LB3-V8-S1.cpp",
                 "${workspaceFolder}/Labs-S1/LB4-V8-S1.cpp",
+                "${workspaceFolder}/RK-S1/RK1-S1-V17.cpp",
+                "${workspaceFolder}/RK-S1/RK2-S1-V21.cpp",
                 "-o",
                 "${workspaceFolder}/outDebug.exe"
             ],
-            "options": { "cwd": "${workspaceFolder}" },
-            "problemMatcher": ["$gcc"]
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [
+                "$gcc"
+            ]
         },
         {
             "type": "cppbuild",
@@ -64,11 +76,17 @@
                 "${workspaceFolder}\\Labs-S1\\LB2-V8-S1.cpp",
                 "${workspaceFolder}\\Labs-S1\\LB3-V8-S1.cpp",
                 "${workspaceFolder}\\Labs-S1\\LB4-V8-S1.cpp",
+                "${workspaceFolder}\\\\RK-S1\\\\RK1-S1-V17.cpp",
+                "${workspaceFolder}\\\\RK-S1\\\\RK2-S1-V21.cpp",
                 "/Fo${workspaceFolder}\\obj\\",
                 "/Fe:${workspaceFolder}\\outDebug.exe"
             ],
-            "options": { "cwd": "${workspaceFolder}" },
-            "problemMatcher": ["$msCompile"]
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [
+                "$msCompile"
+            ]
         },
         {
             "type": "cppbuild",
@@ -87,11 +105,17 @@
                 "${workspaceFolder}/Labs-S1/LB2-V8-S1.cpp",
                 "${workspaceFolder}/Labs-S1/LB3-V8-S1.cpp",
                 "${workspaceFolder}/Labs-S1/LB4-V8-S1.cpp",
+                "${workspaceFolder}/RK-S1/RK1-S1-V17.cpp",
+                "${workspaceFolder}/RK-S1/RK2-S1-V21.cpp",
                 "-o",
                 "${workspaceFolder}/outDebug"
             ],
-            "options": { "cwd": "${workspaceFolder}" },
-            "problemMatcher": ["$gcc"]
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [
+                "$gcc"
+            ]
         }
     ]
 }

@@ -2,7 +2,9 @@
 #include <iostream>	 //для потокового вывода
 #include <fstream>	 //для ifstream (чтения файла)
 #include <algorithm> //для max
+#ifdef _WIN32
 #include <Windows.h>
+#endif
 #include <iomanip>
 #include "../Header.h"
 using namespace std;

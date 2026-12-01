@@ -16,7 +16,7 @@ void menu()
 {
 	if (status == 0)
 	{ // запускает ручной ввод если в файле не указан номер домашки
-		cout << "\n\t\t Введите номер домашнего задания: (0 - выход, 11-14 - лабы) ";
+		cout << "\n\t\t Введите номер домашнего задания: (0 - выход, 11-14 - лабы, 21-23 - РК) ";
 		cin >> status;
 	}
 	switch (status)
@@ -50,6 +50,14 @@ void menu()
 	case 14:
 		cout << "\n\t\t\t Лаба №4 \n";
 		exit_code = LB4V8();
+		break;
+	case 21:
+		cout << "\n\t\t\t Рубежный контроль №1 \n";
+		exit_code = RK1();
+		break;
+	case 22:
+		cout << "\n\t\t\t Рубежный контроль №2 \n";
+		exit_code = RK2();
 		break;
 	default:
 		cout << "Ошибка ввода";
