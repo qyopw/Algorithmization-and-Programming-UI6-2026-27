@@ -1,2 +1,7 @@
 /outDebug
 /outDebug.exe
+/obj/
+*.obj
+*.o
+build/
+*.dSYM/
