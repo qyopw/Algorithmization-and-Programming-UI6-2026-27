@@ -7,7 +7,7 @@
 #include "../Header.h"
 using namespace std;
 
-// проверка ввода
+/* // проверка ввода
 bool checkin_xyz(float x, float y, float z)
 {
 	if (x == 30 && y == 5 && z == 2005)
@@ -15,10 +15,11 @@ bool checkin_xyz(float x, float y, float z)
 	// Я ХЗ ЧТО ТУТ ПИСАТЬ ЧЕСТНО ГОВОРЯ
 	return true;
 }
+*/
 
 float equation(float x, float y, float z)
 {
-	float g = max(x, max(y, z)) + pow(y, 2) * z; // какого чёрта нельзя было сделать ф-ию max с 3+ аргументами
+	float g = max(x, max(y, z)) + pow(y, 2) * z; // какого чёрта нельзя было сделать ф-ию max с 3+ аргумента
 	return g;
 }
 
@@ -86,7 +87,9 @@ void task3() // Часть 1 Задание 3
 	cout << "\t Часть 1 Задание 3 \n\n";
 	long double x, y;
 	cout << " Введите x: ";
-	cin >> x;
+	x = 1;
+	cout << "\n"; // чтобы не вводить число каждый раз
+	// cin >> x;
 	y = pow(sin(x), 2) + pow(cos(x), 2);
 	cout.precision(8);
 	cout << " Абсолютная погрешность: " << abs(1 - y) << "\n Относительная погрешность: " << abs(1 - y) / y << "\n\n";
@@ -115,8 +118,7 @@ int HW1V8()
 	int n;
 
 	f >> x >> y >> z >> n; // читаем
-	if (!checkin_xyz(x, y, z))
-		return -2;																  // проверка ввода
+	// if (!checkin_xyz(x, y, z)) return -2; // проверка ввода
 	cout << " X = " << x << " Y = " << y << " Z = " << z << " n = " << n << endl; // показ введённых чисел
 
 	cout << "\t\t Итог вычислений: " << equation(x, y, z) << endl; // ответ на Часть 2
