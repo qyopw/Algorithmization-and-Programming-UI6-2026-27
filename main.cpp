@@ -1,22 +1,35 @@
-#include <clocale>	//для выбора языка
-#include <iostream> //для потокового вывода
-#include <fstream>	//работа с файлом
-#include <string>	//работа со строками в функции BackToMenu()
+#include <clocale>	// для выбора языка
+#include <iostream> // для потокового вывода
+#include <fstream>	// работа с файлом
+#include <string>	// работа со строками
 #include "Header.h"
 using namespace std;
 
-int term, status;
-// в эти переменные записывается числа из файла при каждом запуске проекта.
-// после окончания выполнения программы значение числа пишется в файл.
-// если просто закрыть программу в процессе то значение переменной не изменится, нужно нажимать "exit"
+// Инициализация нулями, чтобы при пустом/неполном файле не был мусор
+int term = 0, status = 0;
+int exit_code = 0;
 
-int exit_code;
+// --- НОВАЯ ЛОГИКА МЕНЮ ---
 
-void menu()
+// Выбор семестра (1 или 2). Возвращает номер семестра.
+int term_choice()
+{
+	cout << "\n\t\t Выберите семестр (1 или 2): ";
+	cin >> term;
+	while (term != 1 && term != 2)
+	{
+		cout << "Ошибка, введите 1 или 2: ";
+		cin >> term;
+	}
+	return term;
+}
+
+// Меню для 1-го семестра
+void menuS1()
 {
 	if (status == 0)
-	{ // запускает ручной ввод если в файле не указан номер домашки
-		cout << "\n\t\t Введите номер домашнего задания: (0 - выход, 11-14 - лабы, 21-23 - РК) ";
+	{
+		cout << "\n\t\t Введите номер задания: (0 - выход, 1-3 - ДЗ, 11-14 - лабы, 21-22 - РК) ";
 		cin >> status;
 	}
 	switch (status)
@@ -36,19 +49,19 @@ void menu()
 		exit_code = HW3V8();
 		break;
 	case 11:
-		cout << "\n\t\t\t Лаба №1 \n";
+		cout << "\n\t\t\t Лабораторная №1 \n";
 		exit_code = LB1V8();
 		break;
 	case 12:
-		cout << "\n\t\t\t Лаба №2 \n";
+		cout << "\n\t\t\t Лабораторная №2 \n";
 		exit_code = LB2V8();
 		break;
 	case 13:
-		cout << "\n\t\t\t Лаба №3 \n";
+		cout << "\n\t\t\t Лабораторная №3 \n";
 		exit_code = LB3V8();
 		break;
 	case 14:
-		cout << "\n\t\t\t Лаба №4 \n";
+		cout << "\n\t\t\t Лабораторная №4 \n";
 		exit_code = LB4V8();
 		break;
 	case 21:
@@ -62,21 +75,82 @@ void menu()
 	default:
 		cout << "Ошибка ввода";
 		status = 0;
-		menu(); // я понимаю, что рекурсия переполняет память, но мне пофиг
+		menuS1();
 		break;
 	}
 }
 
+// Меню для 2-го семестра
+void menuS2()
+{
+	if (status == 0)
+	{
+		cout << "\n\t\t Введите номер задания: (0 - выход, 1-* - ДЗ, 11-14 - лабы, 21-22 - РК) ";
+		cin >> status;
+	}
+	switch (status)
+	{
+	case 0:
+		break;
+	case 1:
+		cout << "\n\t\t\t Домашнее Задание №1 \n";
+		exit_code = HW1V8S2();
+		break;
+	case 11:
+		cout << "\n\t\t\t Лабораторная №1 \n";
+		exit_code = LB1V8S2();
+		break;
+	case 12:
+		cout << "\n\t\t\t Лабораторная №2 \n";
+		exit_code = LB2V8S2();
+		break;
+	case 13:
+		cout << "\n\t\t\t Лабораторная №3 \n";
+		exit_code = LB3V8S2();
+		break;
+	case 14:
+		cout << "\n\t\t\t Лабораторная №4 \n";
+		exit_code = LB4V8S2();
+		break;
+	case 21:
+		cout << "\n\t\t\t Рубежный контроль №1 \n";
+		exit_code = RK1S2();
+		break;
+	case 22:
+		cout << "\n\t\t\t Рубежный контроль №2 \n";
+		exit_code = RK2S2();
+		break;
+	default:
+		cout << "Ошибка ввода";
+		status = 0;
+		menuS2();
+		break;
+	}
+}
+
+// Общая точка входа: сначала выбор семестра, затем соответствующее меню
+void menu()
+{
+	if (term == 0)
+		term_choice();
+	else if (term == 1)
+		menuS1();
+	else if (term == 2)
+		menuS2();
+}
+
+// --- КОНЕЦ НОВОЙ ЛОГИКИ ---
+
 bool BackToMenu()
-{ // я хз почему решил использовать строки вместо обычного числа или символа, захотелось так
+{
 	cout << "\n\n M - меню \n E - выйти \n R - повторить \n\t\t\t";
 	string choose;
 	bool key = true;
 	while (key)
-	{ // своеобразная проверка ввода + выбор
+	{
 		cin >> choose;
 		if (choose == "M" || choose == "m")
-		{ //
+		{
 			status = 0;
 			key = false;
 			menu();
@@ -94,45 +168,38 @@ bool BackToMenu()
 	return 1;
 }
 
-/*
-bool checkin_status() { //потенциальная проверка ввода
-	return 1;
-}
-*/
-
 int main()
 {
-	setlocale(LC_ALL, ""); // использовать локаль системы (в том числе для русского вывода)
+	setlocale(LC_ALL, "");
 
-	ifstream fin("Input-Main.txt"); // создаём объект fin, читаем файл, проверяем доступ к файлу
+	// Чтение: сначала term, затем status
+	ifstream fin("Input-Main.txt");
 	if (!fin.is_open())
 	{
 		cout << "\t не удалось открыть файл на чтение \n";
 		return -1;
 	}
 
-	fin >> term >> status; // записываем число из файла в глобальную переменную
-	fin.close();		   // закрываем файл
-	// checkin_status(); //проверка введённого
+	if (!(fin >> term >> status))
+	{
+		cout << "\t ошибка чтения данных из файла \n";
+		fin.close();
+		return -3;
+	}
+	fin.close();
+
 	menu();
 
-	ofstream fout("Input-Main.txt"); // создаём объект fout, пишем в файл, проверяем доступ к файлу
+	// Запись: term и status обязательно через пробел, иначе при чтении слипнутся
+	ofstream fout("Input-Main.txt");
 	if (!fout.is_open())
 	{
 		cout << "\t не удалось открыть файл на запись \n";
 		return -2;
 	}
 
-	fout << term << status << endl; // перезапись нашей переменной
-	fout.close();					// закрываем файл
+	fout << term << " " << status << endl;
+	fout.close();
 
 	return 0;
 }
-
-/*
-	ЧТО ДОБАВИТЬ:
-		1) Таблицу вывода для exit_code при ошибках
-		2) Сделать так, чтобы status перезаписывался даже при некорректном выходе из программы,
-	т.е. пересмотреть расположение мест, где меняется значение status.
-
-*/

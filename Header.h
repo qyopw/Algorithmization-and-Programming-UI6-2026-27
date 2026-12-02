@@ -5,7 +5,11 @@
 using namespace std;
 
 // Общая часть
+// int term_choice();
+// void menuS1();
+// void menuS2();
 bool BackToMenu();
+
 // 1 семестр
 int HW1V8();
 int HW2V8();
@@ -16,9 +20,15 @@ int LB3V8();
 int LB4V8();
 int RK1();
 int RK2();
+
 // 2 семеcтр
 int HW1V8S2();
 int LB1V8S2();
+int LB2V8S2();
+int LB3V8S2();
+int LB4V8S2();
+int RK1S2();
+int RK2S2();
 
 // Функции, которые могут пригодиться в будущем
 bool selectionSort(int *arr, int n);                                             // сортировка выбором
