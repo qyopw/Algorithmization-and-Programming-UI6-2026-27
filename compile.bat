@@ -9,7 +9,7 @@ cd /d "%~dp0"
 where g++ >nul 2>&1
 if %errorlevel% equ 0 (
     echo [INFO] Найден MinGW g++ — компилируем через g++...
-    g++ -g -std=c++17 -I. main.cpp Homeworks-S1\HW1-V8-S1.cpp Homeworks-S1\HW2-V8-S1.cpp Homeworks-S1\HW3-V8-S1.cpp Homeworks-S1\maxim.cpp Labs-S1\LB1-V8-S1.cpp Labs-S1\LB2-V8-S1.cpp Labs-S1\LB3-V8-S1.cpp Labs-S1\LB4-V8-S1.cpp -o outDebug.exe
+    g++ -g -std=c++17 -I. main.cpp Homeworks-S1\HW1-V8-S1.cpp Homeworks-S1\HW2-V8-S1.cpp Homeworks-S1\HW3-V8-S1.cpp Homeworks-S1\maxim.cpp Labs-S1\LB1-V8-S1.cpp Labs-S1\LB2-V8-S1.cpp Labs-S1\LB3-V8-S1.cpp Labs-S1\LB4-V8-S1.cpp RK-S1\RK1-S1-V17.cpp RK-S1\RK2-S1-V21.cpp -o outDebug.exe
     if %errorlevel% equ 0 (
         echo [OK] Сборка завершена: outDebug.exe
     ) else (
@@ -27,7 +27,7 @@ if exist "%VSVARS%" (
     call "%VSVARS%" x64
     if not exist "obj\" mkdir "obj\"
     echo [INFO] Компилируем через cl.exe...
-    cl /EHsc /std:c++17 /I. /Foobj\ main.cpp Homeworks-S1\HW1-V8-S1.cpp Homeworks-S1\HW2-V8-S1.cpp Homeworks-S1\HW3-V8-S1.cpp Homeworks-S1\maxim.cpp Labs-S1\LB1-V8-S1.cpp Labs-S1\LB2-V8-S1.cpp Labs-S1\LB3-V8-S1.cpp Labs-S1\LB4-V8-S1.cpp /Fe:outDebug.exe
+    cl /EHsc /std:c++17 /I. /Foobj\ main.cpp Homeworks-S1\HW1-V8-S1.cpp Homeworks-S1\HW2-V8-S1.cpp Homeworks-S1\HW3-V8-S1.cpp Homeworks-S1\maxim.cpp Labs-S1\LB1-V8-S1.cpp Labs-S1\LB2-V8-S1.cpp Labs-S1\LB3-V8-S1.cpp Labs-S1\LB4-V8-S1.cpp RK-S1\RK1-S1-V17.cpp RK-S1\RK2-S1-V21.cpp /Fe:outDebug.exe
     if exist "outDebug.exe" (
         echo [OK] Сборка завершена: outDebug.exe
     ) else (
