@@ -1,14 +1,14 @@
 {
   "configurations": [
     {
-      "name": "macOS (clang++)",
+      "name": "macos-clang-x64",
       "includePath": [
         "${workspaceFolder}/**"
       ],
-      "compilerPath": "clang++",
-      "cppStandard": "c++17",
+      "compilerPath": "/usr/bin/clang",
+      "cppStandard": "${default}",
       "intelliSenseMode": "macos-clang-x64",
-      "cStandard": "c++17"
+      "cStandard": "${default}"
     },
     {
       "name": "windows-clang-x64",

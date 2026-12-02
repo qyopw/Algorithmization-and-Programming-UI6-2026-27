@@ -9,7 +9,10 @@
 using namespace std;
 
 int HW3V8() {
-	cout << "\t Домашку пока не сделал... \n" << endl;
+	//cout << "\t Домашку пока не сделал... \n" << endl;
+
+
+
 
 	BackToMenu();
 	return 1;
