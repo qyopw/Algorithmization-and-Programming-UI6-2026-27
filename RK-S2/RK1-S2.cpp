@@ -4,7 +4,7 @@ using namespace std;
 
 int RK1S2()
 {
-    cout << "\n РК №1 Вариант №? \n";
+    cout << "Вариант № ? \n";
     BackToMenu();
     return 1;
 }

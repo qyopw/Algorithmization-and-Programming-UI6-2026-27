@@ -20,6 +20,7 @@ int LB3V8();
 int LB4V8();
 int RK1();
 int RK2();
+int RK3();
 
 // 2 семеcтр
 int HW1V8S2();

@@ -48,7 +48,7 @@ void menuS1()
 {
 	if (status == 0)
 	{
-		cout << "\n\t\t Введите номер задания: (0 - выход, 1-3 - ДЗ, 11-14 - лабы, 21-22 - РК) ";
+		cout << "\n\t\t Введите номер задания: (0 - выход, 1-3 - ДЗ, 11-14 - лабы, 21-23 - РК) ";
 		cin >> status;
 	}
 	switch (status)
@@ -84,12 +84,16 @@ void menuS1()
 		exit_code = LB4V8();
 		break;
 	case 21:
-		cout << "\n\t\t\t Рубежный контроль №1 \n";
+		cout << "\n\t\t\t Рубежный контроль №1 ";
 		exit_code = RK1();
 		break;
 	case 22:
-		cout << "\n\t\t\t Рубежный контроль №2 \n";
+		cout << "\n\t\t\t Рубежный контроль №2 ";
 		exit_code = RK2();
+		break;
+	case 23:
+		cout << "\n\t\t\t Рубежный контроль №3 ";
+		exit_code = RK3();
 		break;
 	default:
 		cout << "Ошибка ввода";
@@ -132,11 +136,11 @@ void menuS2()
 		exit_code = LB4V8S2();
 		break;
 	case 21:
-		cout << "\n\t\t\t Рубежный контроль №1 \n";
+		cout << "\n\t\t\t Рубежный контроль №1 ";
 		exit_code = RK1S2();
 		break;
 	case 22:
-		cout << "\n\t\t\t Рубежный контроль №2 \n";
+		cout << "\n\t\t\t Рубежный контроль №2 ";
 		exit_code = RK2S2();
 		break;
 	default:
@@ -207,6 +211,7 @@ int main()
 	}
 	fin.close();
 
+	cout << "Автор: Иванов Егор \t Учебная группа:ИУ6-" << term << "3/4 \t Выполненно в 26/27 учебном году\nВыбранный семестр: " << term << " \t Выбранное задание: " << status << "\n\n";
 	menu();
 
 	// Запись: term и status обязательно через пробел, иначе при чтении слипнутся

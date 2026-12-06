@@ -109,6 +109,8 @@ int HW1V8()
 
 	// ЧАСТЬ 2
 
+	cout << "\n Части 2 и 3 \n";
+
 	ifstream f("Homeworks-S1/input-hw1.txt"); // путь относительно корня проекта
 	if (!f.is_open())
 	{
