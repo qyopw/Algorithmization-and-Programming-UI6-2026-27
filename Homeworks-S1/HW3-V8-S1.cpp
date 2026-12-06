@@ -75,7 +75,7 @@ node* search_before_queue(queue q, node* target) { // ищет предыдущ�
 	else return nullptr; //если элемент не был найден
 }
 
-int delete_c_queue(queue& q, char c, node* left, node* right) { // удаляет все элементы по значению 
+int delete_c_queue(queue& q, char c) { // удаляет все элементы по значению 
 
 	if (q.first = nullptr) return 0; //если список пустой то и удалять нечего
 	int k = 0;
@@ -104,7 +104,7 @@ int delete_c_queue(queue& q, char c, node* left, node* right) { // удаляе�
 
 }
 
-int couth_c_queue(queue q, char c) { // определяет количество элементов в очереди по значению
+int count_c_queue(queue q, char c) { // определяет количество элементов в очереди по значению
 	cout << "\n\t\t\t Пока что пустая функция couth_c_queue(q, c) \n\n";
 	return 0;
 }
@@ -144,8 +144,8 @@ int HW3V8() {
 
 	print_queue(q); // выводим очередь после чтения;
 
-	couth_c_queue(q, '#'); // удаляем элементы с определёнными символами
-	couth_c_queue(q, '&');
+	delete_c_queue(q, '#'); // удаляем элементы с определёнными символами
+	delete_c_queue(q, '&');
 
 	print_queue(q); // выводим очередь после удаления элементов
 
