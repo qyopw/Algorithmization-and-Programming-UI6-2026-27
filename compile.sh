@@ -19,9 +19,9 @@ if command -v clang++ >/dev/null 2>&1; then
         Labs-S1/LB4-V8-S1.cpp \
         RK-S1/RK1-S1-V17.cpp \
         RK-S1/RK2-S1-V21.cpp \
-        -o outDebug
+        -o "AandP"
     if [ $? -eq 0 ]; then
-        echo "[OK] Сборка завершена: outDebug"
+        echo "[OK] Сборка завершена: AandP"
     else
         echo "[ERROR] Ошибка компиляции clang++"
         exit 1
