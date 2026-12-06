@@ -10,6 +10,7 @@ using namespace std;
 
 struct node
 { // создаю список
+	int a;
 	char c;
 	node *next; // указатель на следующий элемент
 };
@@ -20,10 +21,18 @@ struct queue
 	node *last = nullptr;
 };
 
-void add_queue(queue &q, char c)
-{ // добавление элемента в конец существующей очереди
+struct stack
+{
+	node *first = nullptr;
+	node *last = nullptr;
+};
 
-	node *n = new node{c, nullptr}; // выделение памяти под элемент
+// ФУНКЦИИ ДЛЯ ОЧЕРЕДИ
+
+void add_queue(queue &q, char c) // добавление элемента в конец существующей очереди
+{
+
+	node *n = new node{0, c, nullptr}; // выделение памяти под элемент
 
 	if (q.first == nullptr)
 		q.first = n; // если очередь пуста, то пишем элемент первым
@@ -33,8 +42,8 @@ void add_queue(queue &q, char c)
 	q.last = n; // даже если список был пуст, добавленный элемент будет последним
 }
 
-char delete_queue(queue &q)
-{ // удаление первого элемента очереди
+char delete_queue(queue &q) // удаление первого элемента очереди
+{
 
 	if (q.first == nullptr)
 		return '\0';	 // из пустой очереди нельзя удалить элемент
@@ -49,8 +58,8 @@ char delete_queue(queue &q)
 	return out;
 }
 
-int length_queue(queue q)
-{ // считает количество элементов в очереди
+int length_queue(queue q) // считает количество элементов в очереди
+{
 	int k = 0;
 	node *temp = q.first;
 	while (temp != nullptr)
@@ -61,8 +70,8 @@ int length_queue(queue q)
 	return k;
 }
 
-void delete_node_queue(queue &q, node *before_target)
-{ // удаляет элемент по адресу before_target
+void delete_node_queue(queue &q, node *before_target) // удаляет элемент по адресу before_target
+{
 
 	node *target = before_target->next;
 	before_target->next = target->next; // перескакиваем удаляемый элемент
@@ -71,8 +80,8 @@ void delete_node_queue(queue &q, node *before_target)
 	delete target;
 }
 
-node *search_before_queue(queue q, node *target)
-{ // ищет предыдущий элемент очереди
+node *search_before_queue(queue q, node *target) // ищет предыдущий элемент очереди
+{
 
 	if (q.first == nullptr)
 		return nullptr; // проверка не пустой ли список
@@ -92,8 +101,8 @@ node *search_before_queue(queue q, node *target)
 		return nullptr; // если элемент не был найден
 }
 
-int delete_c_queue(queue &q, char c)
-{ // удаляет все элементы по значению
+int delete_c_queue(queue &q, char c) // удаляет все элементы по значению
+{
 
 	if (q.first == nullptr)
 		return 0; // если список пустой, то и удалять нечего
@@ -139,22 +148,22 @@ int delete_c_queue(queue &q, char c)
 
 } // не использовал в данной функции delete_queue и delete_node_queue, т.к. из-за смещений адресов, вызываемых этими функциями было сложно прописать логику работы.
 
-int count_c_queue(queue q, char c)
-{ // определяет количество элементов в очереди по значению
+int count_c_queue(queue q, char c) // определяет количество элементов в очереди по значению
+{
 	cout << "\n\t\t\t Пока что пустая функция count_c_queue(q, c) \n\n";
 	return 0;
 }
 
-void delete_all_queue(queue &q)
-{ // удаляет всю очередь и очищает память
+void delete_all_queue(queue &q) // удаляет всю очередь и очищает память
+{
 
 	int n = length_queue(q);
 	for (int i = 0; i < n; i++)
 		delete_queue(q); // можно сделать быстрее, но сложность O(n)
 }
 
-void print_queue(queue q)
-{ // выводит очередь на экран
+void print_queue(queue q) // выводит очередь на экран
+{
 	cout << "\n Очередь сейчас:";
 	node *temp = q.first;
 	while (temp != nullptr)
@@ -163,6 +172,63 @@ void print_queue(queue q)
 		temp = temp->next;
 	}
 	cout << "\n";
+}
+
+// ФУНКЦИИ ДЛЯ СТЕКА
+
+void add_stack(stack &s, int n) // добавление элемента в стек
+{
+	node *new_node = new node{n, '\0', nullptr}; // выделение памяти под элемент
+
+	if (s.first == nullptr)
+	{
+		s.first = new_node; // если стек пуст, новый элемент — и первый, и последний
+		s.last = new_node;
+	}
+	else
+	{
+		new_node->next = s.first; // новый элемент ссылается на бывшую вершину
+		s.first = new_node;		  // новый элемент становится вершиной стека
+	}
+}
+
+int delete_stack(stack &s) // удаление последнего элемента стека (с вершины)
+{
+	if (s.first == nullptr)
+		return INT_MIN; // из пустого стека нельзя удалить элемент
+
+	node *buf = s.first;
+	int out = s.first->a; // значение удаляемого элемента
+
+	s.first = s.first->next; // вершина смещается на следующий элемент
+
+	if (s.first == nullptr)
+		s.last = nullptr; // если стек стал пустым, обнуляем last
+
+	delete buf; // чистка памяти от удалённого элемента
+	return out;
+}
+
+int length_stack(stack s) // считает количество элементов в стеке
+{
+	int k = 0;
+	node *temp = s.first;
+	while (temp != nullptr)
+	{
+		k++;
+		temp = temp->next;
+	}
+	return k;
+}
+
+void delete_all_stack(stack &s) // удаляет весь стек и очищает память
+{
+	while (s.first != nullptr)
+		delete_stack(s);
+}
+
+void print_stack(stack s) // выводит стек на экран
+{
 }
 
 int HW3V8()
@@ -195,6 +261,44 @@ int HW3V8()
 	fin.close(); // закрываем файл с которого читали очередь
 
 	// ЧАСТЬ 2
+
+	// 1. Читаем файл f, выводим его содержимое на экран и заполняем стек (для разворота порядка)
+
+	ifstream f("Homeworks-S1/f.txt");
+	if (!f.is_open())
+	{
+		cout << "\t не удалось открыть файл \n";
+		return -2;
+	}
+
+	stack s; // создаём стек
+	int a;
+	cout << "\n Содержимое файла F:";
+	while (f >> a)
+	{
+		cout << " " << a;
+		add_stack(s, a); // кладем в стек — при извлечении порядок будет обратным
+	}
+	f.close();
+
+	// 2. Извлекаем из стека и пишем в файл g
+
+	ofstream g("Homeworks-S1/g.txt");
+	if (!g.is_open())
+	{
+		cout << "\t не удалось открыть файл на запись \n";
+		return -3;
+	}
+
+	cout << "\n\n Содержимое файла G: ";
+	while (s.first != nullptr)
+	{
+		a = delete_stack(s);
+		g << a << " "; // разделяем числа пробелами
+		cout << " " << a;
+	}
+	g.close();
+	cout << "\n";
 
 	BackToMenu();
 	return 1;
