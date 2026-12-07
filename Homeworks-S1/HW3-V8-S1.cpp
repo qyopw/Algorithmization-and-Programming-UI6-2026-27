@@ -156,7 +156,6 @@ int count_c_queue(queue q, char c) // определяет количество 
 
 void delete_all_queue(queue &q) // удаляет всю очередь и очищает память
 {
-
 	int n = length_queue(q);
 	for (int i = 0; i < n; i++)
 		delete_queue(q); // можно сделать быстрее, но сложность O(n)
