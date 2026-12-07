@@ -1,6 +1,6 @@
 <mxfile host="65bd71144e">
     <diagram name="Страница-1" id="oucAutKp00qRcx5ITkJb">
-        <mxGraphModel dx="722" dy="853" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+        <mxGraphModel dx="821" dy="501" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
             <root>
                 <mxCell id="0"/>
                 <mxCell id="1" parent="0"/>
@@ -121,7 +121,7 @@
                     <mxGeometry relative="1" as="geometry"/>
                 </mxCell>
                 <mxCell id="Lqn7oCMezOgQ_hAoI6mv-2" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;fillColor=#d5e8d4;gradientColor=#97d077;strokeColor=#82b366;" value="RK1()" vertex="1">
-                    <mxGeometry height="50" width="110" x="120" y="20" as="geometry"/>
+                    <mxGeometry height="50" width="110" x="120" y="10" as="geometry"/>
                 </mxCell>
                 <mxCell id="Lqn7oCMezOgQ_hAoI6mv-3" edge="1" parent="1" source="Lqn7oCMezOgQ_hAoI6mv-4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="Lqn7oCMezOgQ_hAoI6mv-11">
                     <mxGeometry relative="1" as="geometry"/>

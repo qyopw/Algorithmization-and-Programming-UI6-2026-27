@@ -13,12 +13,20 @@ if command -v clang++ >/dev/null 2>&1; then
         Homeworks-S1/HW2-V8-S1.cpp \
         Homeworks-S1/HW3-V8-S1.cpp \
         Homeworks-S1/maxim.cpp \
+        Homeworks-S2/HW1-V8-S2.cpp \
         Labs-S1/LB1-V8-S1.cpp \
         Labs-S1/LB2-V8-S1.cpp \
         Labs-S1/LB3-V8-S1.cpp \
         Labs-S1/LB4-V8-S1.cpp \
-        RK-S1/RK1-S1-V17.cpp \
-        RK-S1/RK2-S1-V21.cpp \
+        Labs-S2/LB1-V8-S2.cpp \
+        Labs-S2/LB2-V8-S2.cpp \
+        Labs-S2/LB3-V8-S2.cpp \
+        Labs-S2/LB4-V8-S2.cpp \
+        RK-S1/RK1-S1.cpp \
+        RK-S1/RK2-S1.cpp \
+        RK-S1/RK3-S1.cpp \
+        RK-S2/RK1-S2.cpp \
+        RK-S2/RK2-S2.cpp \
         -o "AandP"
     if [ $? -eq 0 ]; then
         echo "[OK] Сборка завершена: AandP"

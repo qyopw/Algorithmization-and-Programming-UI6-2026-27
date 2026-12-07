@@ -15,13 +15,13 @@ struct node
 	node *next; // указатель на следующий элемент
 };
 
-struct queue
+struct Queue
 {						   // отдельная структура для хранения указателей на первый и последний элемент очереди
 	node *first = nullptr; // изначально очередь пуста
 	node *last = nullptr;
 };
 
-struct stack
+struct Stack
 {
 	node *first = nullptr;
 	node *last = nullptr;
@@ -29,7 +29,7 @@ struct stack
 
 // ФУНКЦИИ ДЛЯ ОЧЕРЕДИ
 
-void add_queue(queue &q, char c) // добавление элемента в конец существующей очереди
+void add_queue(Queue &q, char c) // добавление элемента в конец существующей очереди
 {
 
 	node *n = new node{0, c, nullptr}; // выделение памяти под элемент
@@ -42,7 +42,7 @@ void add_queue(queue &q, char c) // добавление элемента в к�
 	q.last = n; // даже если список был пуст, добавленный элемент будет последним
 }
 
-char delete_queue(queue &q) // удаление первого элемента очереди
+char delete_queue(Queue &q) // удаление первого элемента очереди
 {
 
 	if (q.first == nullptr)
@@ -58,7 +58,7 @@ char delete_queue(queue &q) // удаление первого элемента 
 	return out;
 }
 
-int length_queue(queue q) // считает количество элементов в очереди
+int length_queue(Queue q) // считает количество элементов в очереди
 {
 	int k = 0;
 	node *temp = q.first;
@@ -70,7 +70,7 @@ int length_queue(queue q) // считает количество элемент�
 	return k;
 }
 
-void delete_node_queue(queue &q, node *before_target) // удаляет элемент по адресу before_target
+void delete_node_queue(Queue &q, node *before_target) // удаляет элемент по адресу before_target
 {
 
 	node *target = before_target->next;
@@ -80,7 +80,7 @@ void delete_node_queue(queue &q, node *before_target) // удаляет элем
 	delete target;
 }
 
-node *search_before_queue(queue q, node *target) // ищет предыдущий элемент очереди
+node *search_before_queue(Queue q, node *target) // ищет предыдущий элемент очереди
 {
 
 	if (q.first == nullptr)
@@ -101,7 +101,7 @@ node *search_before_queue(queue q, node *target) // ищет предыдущи�
 		return nullptr; // если элемент не был найден
 }
 
-int delete_c_queue(queue &q, char c) // удаляет все элементы по значению
+int delete_c_queue(Queue &q, char c) // удаляет все элементы по значению
 {
 
 	if (q.first == nullptr)
@@ -148,20 +148,20 @@ int delete_c_queue(queue &q, char c) // удаляет все элементы �
 
 } // не использовал в данной функции delete_queue и delete_node_queue, т.к. из-за смещений адресов, вызываемых этими функциями было сложно прописать логику работы.
 
-int count_c_queue(queue q, char c) // определяет количество элементов в очереди по значению
+int count_c_queue(Queue q, char c) // определяет количество элементов в очереди по значению
 {
 	cout << "\n\t\t\t Пока что пустая функция count_c_queue(q, c) \n\n";
 	return 0;
 }
 
-void delete_all_queue(queue &q) // удаляет всю очередь и очищает память
+void delete_all_queue(Queue &q) // удаляет всю очередь и очищает память
 {
 	int n = length_queue(q);
 	for (int i = 0; i < n; i++)
 		delete_queue(q); // можно сделать быстрее, но сложность O(n)
 }
 
-void print_queue(queue q) // выводит очередь на экран
+void print_queue(Queue q) // выводит очередь на экран
 {
 	cout << "\n Очередь сейчас:";
 	node *temp = q.first;
@@ -175,7 +175,7 @@ void print_queue(queue q) // выводит очередь на экран
 
 // ФУНКЦИИ ДЛЯ СТЕКА
 
-void add_stack(stack &s, int n) // добавление элемента в стек
+void add_stack(Stack &s, int n) // добавление элемента в стек
 {
 	node *new_node = new node{n, '\0', nullptr}; // выделение памяти под элемент
 
@@ -191,7 +191,7 @@ void add_stack(stack &s, int n) // добавление элемента в ст
 	}
 }
 
-int delete_stack(stack &s) // удаление последнего элемента стека (с вершины)
+int delete_stack(Stack &s) // удаление последнего элемента стека (с вершины)
 {
 	if (s.first == nullptr)
 		return INT_MIN; // из пустого стека нельзя удалить элемент
@@ -208,7 +208,7 @@ int delete_stack(stack &s) // удаление последнего элемен
 	return out;
 }
 
-int length_stack(stack s) // считает количество элементов в стеке
+int length_stack(Stack s) // считает количество элементов в стеке
 {
 	int k = 0;
 	node *temp = s.first;
@@ -220,13 +220,13 @@ int length_stack(stack s) // считает количество элемент�
 	return k;
 }
 
-void delete_all_stack(stack &s) // удаляет весь стек и очищает память
+void delete_all_stack(Stack &s) // удаляет весь стек и очищает память
 {
 	while (s.first != nullptr)
 		delete_stack(s);
 }
 
-void print_stack(stack s) // выводит стек на экран
+void print_stack(Stack s) // выводит стек на экран
 {
 }
 
@@ -242,7 +242,7 @@ int HW3V8()
 		return -1;
 	}
 
-	queue q; // создаём очередь q
+	Queue q; // создаём очередь q
 	char c;
 	while (fin >> c)
 		add_queue(q, c); // заполняем очередь элементами
@@ -270,7 +270,7 @@ int HW3V8()
 		return -2;
 	}
 
-	stack s; // создаём стек
+	Stack s; // создаём стек
 	int a;
 	cout << "\n Содержимое файла F:";
 	while (f >> a)
