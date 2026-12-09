@@ -1,0 +1,39 @@
+<mxfile host="Electron">
+  <diagram name="Страница-1" id="XFG015Le-iUVcu40YGP-">
+    <mxGraphModel dx="988" dy="578" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="BvjuKMjhJTwVrgOf1a0G-78" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="BvjuKMjhJTwVrgOf1a0G-77">
+          <mxGeometry relative="1" x="0.0005" as="geometry">
+            <Array as="points">
+              <mxPoint x="350" y="770" />
+              <mxPoint x="350" y="1520" />
+              <mxPoint x="185" y="1520" />
+            </Array>
+            <mxPoint x="257.5" y="770" as="sourcePoint" />
+            <mxPoint x="450" y="1368" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fn62lQ-fP9ec9hJcPG7_-1" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;fillColor=#d5e8d4;gradientColor=#97d077;strokeColor=#82b366;" value="RK3()" vertex="1">
+          <mxGeometry height="50" width="145" x="120" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="fn62lQ-fP9ec9hJcPG7_-2" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;fillColor=#d5e8d4;gradientColor=#97d077;strokeColor=#82b366;" value="add_stackk(s, c)" vertex="1">
+          <mxGeometry height="50" width="145" x="480" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="fn62lQ-fP9ec9hJcPG7_-5" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;fillColor=#d5e8d4;gradientColor=#97d077;strokeColor=#82b366;" value="delete_all_stackk(s)" vertex="1">
+          <mxGeometry height="50" width="145" x="490" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="fn62lQ-fP9ec9hJcPG7_-6" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;fillColor=#d5e8d4;gradientColor=#97d077;strokeColor=#82b366;" value="print_stackk(s)" vertex="1">
+          <mxGeometry height="50" width="145" x="600" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="fn62lQ-fP9ec9hJcPG7_-7" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;fillColor=#d5e8d4;gradientColor=#97d077;strokeColor=#82b366;" value="add_node_stackk(s, c, temp)" vertex="1">
+          <mxGeometry height="50" width="207.5" x="272.5" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="fn62lQ-fP9ec9hJcPG7_-8" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;" value="Конец" vertex="1">
+          <mxGeometry height="40" width="87.5" x="640" y="250" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
