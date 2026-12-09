@@ -1,6 +1,4 @@
 #include "Header.h"
-#include <iostream>
-using namespace std;
 
 int LB1V8()
 {

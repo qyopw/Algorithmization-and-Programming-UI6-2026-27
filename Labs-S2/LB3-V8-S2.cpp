@@ -1,6 +1,4 @@
 #include "Header.h"
-#include <iostream>
-using namespace std;
 
 int LB3V8S2()
 {

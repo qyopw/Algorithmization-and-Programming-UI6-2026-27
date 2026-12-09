@@ -1,6 +1,4 @@
 #include "Header.h"
-#include <iostream>
-using namespace std;
 
 bool rhomb_check(float x, float y) // проверяет нахождение точки внутри ромба (считая границы)
 {

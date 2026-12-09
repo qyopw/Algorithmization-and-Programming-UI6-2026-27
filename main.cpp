@@ -19,12 +19,7 @@
 
 */
 
-#include <clocale>	// для выбора языка
-#include <iostream> // для потокового вывода
-#include <fstream>	// работа с файлом
-#include <string>	// работа со строками
 #include "Header.h"
-using namespace std;
 
 // Инициализация нулями, чтобы при пустом или неполном файле в переменных был не мусор
 int term = 0, status = 0;

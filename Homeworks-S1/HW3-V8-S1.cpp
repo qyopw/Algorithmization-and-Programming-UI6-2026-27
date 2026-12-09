@@ -1,12 +1,4 @@
-#include <locale.h>
-#include <stdio.h>
-#include <cmath>
-#include <iostream>
-#include <fstream>
-#include <string>
-#include <algorithm>
 #include "../Header.h"
-using namespace std;
 
 struct node
 { // создаю список

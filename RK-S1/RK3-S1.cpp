@@ -1,6 +1,4 @@
 #include "Header.h"
-#include <iostream>
-using namespace std;
 
 struct node
 { // создаю список

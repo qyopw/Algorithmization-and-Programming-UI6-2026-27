@@ -1,6 +1,4 @@
 #include "Header.h"
-#include <iostream>
-using namespace std;
 
 void input_arr(int **arr, int n, int m)
 { // Запонение матрицы

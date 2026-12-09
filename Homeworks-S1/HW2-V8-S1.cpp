@@ -1,11 +1,4 @@
-#include <iostream>	 //для потокового вывода
-#include <fstream>	 //работа с файлом
-#include <string>	 //работа со строками
-#include <algorithm> //использовал swap в функции selectionSort
-#include <sstream>	 //istringstream - считал из строки words по-отельности слова в word[]
-#include <cmath>	 //использовал тригонометрические функции в f(x) и g(x)
 #include "../Header.h"
-using namespace std;
 
 bool selectionSort(int *arr, int n)
 {

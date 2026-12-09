@@ -2,6 +2,16 @@
 
 #include <iostream>
 #include <string>
+
+// Подключаемые библиотеки, используемые файлами реализации:
+#include <clocale>   // setlocale
+#include <fstream>   // ifstream, ofstream
+#include <cmath>     // sin, cos, tan, pow, sqrt, abs и т.д.
+#include <algorithm> // min, max, swap
+#include <iomanip>   // setw, setprecision
+#include <sstream>   // istringstream, ostringstream
+#include <climits>   // INT_MIN
+
 using namespace std;
 
 // Общая часть
