@@ -2,53 +2,38 @@
   "version": "0.2.0",
   "configurations": [
     {
-      "name": "Debug project (macOS, LLDB)",
-      "type": "lldb",
+      "name": "Debug project (macOS / Linux, GDB/LLDB)",
+      "type": "cppdbg",
       "request": "launch",
-      "default": true,
-      "program": "${workspaceFolder}/outDebug",
+      "program": "${workspaceFolder}/AandP",
       "args": [],
       "cwd": "${workspaceFolder}",
-      "preLaunchTask": "Build project (macOS, clang++)"
+      "MIMode": "gdb",
+      "miDebuggerPath": "gdb",
+      "preLaunchTask": "Build project (CMake)",
+      "stopAtEntry": false
     },
     {
       "name": "Debug project (Windows, MinGW GDB)",
       "type": "cppdbg",
       "request": "launch",
-      "program": "${workspaceFolder}/outDebug.exe",
+      "program": "${workspaceFolder}/AandP.exe",
       "args": [],
       "cwd": "${workspaceFolder}",
       "MIMode": "gdb",
       "miDebuggerPath": "gdb.exe",
-      "preLaunchTask": "Build project (Windows, MinGW g++)"
+      "preLaunchTask": "Build project (CMake)",
+      "stopAtEntry": false
     },
     {
       "name": "Debug project (Windows, MSVC)",
       "type": "cppvsdbg",
       "request": "launch",
-      "program": "${workspaceFolder}/outDebug.exe",
+      "program": "${workspaceFolder}/AandP.exe",
       "args": [],
       "cwd": "${workspaceFolder}",
-      "preLaunchTask": "Build project (Windows, MSVC cl.exe)"
-    },
-    {
-      "name": "Debug project (Linux, GDB)",
-      "type": "cppdbg",
-      "request": "launch",
-      "program": "${workspaceFolder}/outDebug",
-      "args": [],
-      "cwd": "${workspaceFolder}",
-      "MIMode": "gdb",
-      "miDebuggerPath": "gdb",
-      "preLaunchTask": "Build project (Linux, g++)"
-    },
-    {
-      "name": "C/C++ Runner: Debug Session",
-      "type": "lldb",
-      "request": "launch",
-      "args": [],
-      "cwd": "/Users/egor/Documents/GitHub/Algorithmization-and-Programming-UI6-2026-27",
-      "program": "/Users/egor/Documents/GitHub/Algorithmization-and-Programming-UI6-2026-27/build/Debug/outDebug"
+      "preLaunchTask": "Build project (CMake)",
+      "stopAtEntry": false
     }
   ]
 }
